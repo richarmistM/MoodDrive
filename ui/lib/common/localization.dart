@@ -1,0 +1,51 @@
+import 'package:get/get.dart';
+
+class Messages extends Translations {
+  @override
+  Map<String, Map<String, String>> get keys => {
+    'en_US': {
+      'hello': 'Hello World',
+      'app': 'MoodDrive',
+      'ready': 'Ready',
+      'not ready': 'Not Ready',
+      'emotion_title': 'Emotion Recognition',
+      'btn_skip_previous': 'Skip Previous',
+      'btn_skip_next': 'Skip Next',
+      'btn_backward': 'Backward',
+      'btn_forward': 'Forward',
+      'btn_loop_mode': 'Loop Mode',
+      'btn_speed': 'Speed',
+      'btn_play': 'Play',
+      'btn_pause': 'Pause',
+      'btn_fullscreen': 'Fullscreen',
+      'btn_refresh': 'Refresh',
+      'btn_settings': 'Settings',
+      'btn_close': 'Close',
+      'search_hint': 'Search...',
+      'btn_volume': 'Volume',
+      'btn_playlist': 'Playlist',
+    },
+    'zh': {
+      'hello': '您好！世界！',
+      'app': 'MoodDrive',
+      'ready': '准备就绪',
+      'not ready': '未准备就绪',
+      'emotion_title': '情感识别',
+      'btn_skip_previous': '上一首',
+      'btn_skip_next': '下一首',
+      'btn_backward': '快退15秒',
+      'btn_forward': '快进15秒',
+      'btn_loop_mode': '循环模式',
+      'btn_speed': '倍速',
+      'btn_play': '播放',
+      'btn_pause': '暂停',
+      'btn_fullscreen': '全屏',
+      'btn_refresh': '刷新',
+      'btn_settings': '设置',
+      'btn_close': '关闭',
+      'search_hint': '搜索...',
+      'btn_volume': '音量',
+      'btn_playlist': '播放列表',
+    },
+  };
+}

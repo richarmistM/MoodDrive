@@ -1,0 +1,9 @@
+name: mooddrive
+services:
+  mooddrive:
+    build: .
+    ports:
+      - "127.0.0.1:${MOODDRIVE_PORT:-8080}:8080"
+    volumes:
+      - ./recommend/data/library:/app/recommend/data/library:ro
+    restart: unless-stopped

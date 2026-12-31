@@ -1,0 +1,23 @@
+# Environments and build output
+.venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+ui/build/
+.vscode/
+.idea/
+*.log
+
+# Local-only inputs
+docs/*.pdf
+recommend/test.jpg
+recommend/data/library/
+recommend/data/playback.csv
+recommend/data/audio.mp3
+recommend/data/audio.lrc
+recommend/data/video.mp4
+ui/google_fonts/*.ttf
+!ui/google_fonts/NotoSansSC-Regular.ttf

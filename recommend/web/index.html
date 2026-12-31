@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23ffab79' stroke-width='4' d='M3 12v8m8-14v20m9-24v28m9-20v12'/%3E%3C/svg%3E">
+<title>MoodDrive · 车载音乐</title>
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+<header><strong><svg width="36" height="32" viewBox="0 0 36 32" stroke="currentColor" stroke-linecap="round" stroke-width="4"><path d="M3 14v5m7-11v17m8-22v26m8-20v14m7-10v6"/></svg>MoodDrive</strong>
+<button id="scan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M9 9v2m6-2v2m-6 3q3 4 6 0"/></svg>识别表情</button></header>
+<main>
+<section class="deck">
+<div class="art">
+<svg viewBox="0 0 600 390" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#634c71"/><stop offset=".39" stop-color="#f18469"/><stop offset=".62" stop-color="#ffca8b"/><stop offset="1" stop-color="#713547"/></linearGradient>
+<linearGradient id="road" x2="0" y2="1"><stop stop-color="#bc7161"/><stop offset="1" stop-color="#302839"/></linearGradient>
+<filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h600v390H0z"/>
+<circle cx="375" cy="160" r="76" fill="#ffdd99"/>
+<path fill="#ffb08c" opacity=".65" d="M0 105l120-6 99 6-144 4zm220 28l150-5 130 5-133 2zm183-62l131-6 66 3v3z"/>
+<path fill="#c06761" d="M0 218l147-74 53 28 41-12 98 45 60-26 41 9 107-77 53 16v263H0"/>
+<path fill="#814760" d="M0 128l100 31 74 43 41-12 78 29 83-10 91-32 34-3 99-57v273H0"/>
+<path fill="#452e48" d="M0 145l64 19 22 24 71 19 33 20 116 10 110-19 42-23 52-8 90-43v246H0"/>
+<path fill="#211d31" d="M0 193l127 36 99 14h147l115-23 112-42v212H0"/>
+<path fill="url(#road)" d="M310 240Q440 250 322 263T535 390H51Q81 315 288 268T310 240"/>
+<path fill="none" stroke="#ffc683" stroke-width="3" d="M51 390Q81 315 288 268Q393 244 310 240M535 390Q204 276 322 263"/>
+<path fill="#ffe2ad" d="M284 390l-16-48 6 48zm-17-68 1-22 3 22zm5-31 10-9-7 9z"/>
+<path fill="none" stroke="#211d31" stroke-width="4" d="M80 287V112m-27 15h54m-22-6v-8m83 162V183m-16 9h32m47 66v-38m-8 4h16"/>
+<path fill="none" stroke="#211d31" d="M0 141Q29 154 61 127Q140 203 155 192Q197 229 225 224L281 243M0 146Q45 159 97 127Q145 191 181 192Q210 223 237 224L281 243"/>
+<path filter="url(#noise)" opacity=".13" d="M0 0h600v390H0z"/>
+</svg>
+<video id="media" playsinline preload="metadata" hidden></video>
+</div>
+<p class="eyebrow">NOW PLAYING</p>
+<h1 id="title">正在载入</h1><div id="artist"></div>
+<div class="progress"><span id="elapsed">0:00</span><input type="range" aria-label="播放进度" id="seek" min="0" max="100" value="0"><span id="duration">0:00</span></div>
+<div class="controls"><button id="prev" aria-label="上一首">❙◀</button><button id="play" aria-label="播放">▶</button><button id="next" aria-label="下一首">▶❙</button></div>
+</section>
+<section class="library">
+<h2>音乐库 <small id="count"></small></h2>
+<input id="search" type="search" placeholder="搜索歌曲、歌手或专辑" aria-label="搜索音乐" maxlength="100">
+<nav><button data-tab="local" class="active">可播放</button><button data-tab="all">全部曲目</button><button data-tab="fav">收藏</button></nav>
+<div class="styles" aria-label="按风格播放">
+<button data-style="0">动感</button><button data-style="1">抒情</button>
+<button data-style="2">个性</button><button data-style="3">舒缓</button>
+</div>
+<div id="status" role="status"></div>
+<div id="tracks"></div>
+</section>
+</main>
+<dialog><h2>表情选曲</h2><p>仅将选中的照片或单帧画面发给本地服务，不保存照片。多人时按最大的人脸推荐。识别成功后会切换歌单并播放。</p>
+<video id="preview" autoplay muted playsinline hidden></video>
+<p id="notice" role="status"></p>
+<div><button id="camera">打开摄像头</button><button id="upload">选择照片</button><button id="close">取消</button></div>
+<input type="file" accept="image/png,image/jpeg,image/webp" id="file" hidden></dialog>
+</html>

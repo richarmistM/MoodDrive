@@ -1,0 +1,7 @@
+**
+!requirements*.txt
+!emotion/data/model.keras
+!recommend/data/music_tag.csv
+!recommend/data/demo/*.mp3
+!recommend/web/**
+!recommend/*.py
